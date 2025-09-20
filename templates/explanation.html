@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Match Analysis: {{ user_profile.name }} & {{ match_profile.name }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #e91e63; }
+        .profile-card { border: 1px solid #ddd; margin: 15px 0; padding: 20px; border-radius: 8px; background: #fafafa; }
+        .score { background: #4caf50; color: white; padding: 10px 20px; border-radius: 15px; font-weight: bold; font-size: 18px; }
+        .factor { margin: 10px 0; padding: 10px; background: #f9f9f9; border-radius: 5px; }
+        .factor-name { font-weight: bold; color: #333; }
+        .factor-score { color: #4caf50; font-weight: bold; }
+        .reasons { background: #e8f5e8; padding: 15px; border-radius: 5px; margin: 20px 0; }
+        .back-btn { background: #666; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; text-decoration: none; display: inline-block; }
+        .back-btn:hover { background: #555; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/matches/{{ user_profile.id }}" class="back-btn">← Back to Matches</a>
+        
+        <h1>🔍 Detailed Match Analysis</h1>
+        
+        <div style="text-align: center; margin: 30px 0;">
+            <div class="score">Overall Compatibility: {{ "%.0f"|format(explanation.score * 100) }}%</div>
+        </div>
+        
+        <div class="reasons">
+            <h3>Why these profiles match:</h3>
+            <ul>
+                {% for reason in explanation.reasons %}
+                <li>{{ reason }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        
+        <h3>Compatibility Breakdown:</h3>
+        {% for factor, score in explanation.compatibility_factors.items() %}
+        <div class="factor">
+            <span class="factor-name">{{ factor.replace('_', ' ').title() }}:</span>
+            <span class="factor-score">{{ "%.0f"|format(score * 100) }}%</span>
+        </div>
+        {% endfor %}
+        
+        <div class="profile-card">
+            <h3>{{ user_profile.name }}</h3>
+            <p><strong>Bio:</strong> {{ user_profile.bio }}</p>
+            <p><strong>Interests:</strong> {{ user_profile.interests|join(", ") }}</p>
+        </div>
+        
+        <div class="profile-card">
+            <h3>{{ match_profile.name }}</h3>
+            <p><strong>Bio:</strong> {{ match_profile.bio }}</p>
+            <p><strong>Interests:</strong> {{ match_profile.interests|join(", ") }}</p>
+        </div>
+    </div>
+</body>
+</html>
+    

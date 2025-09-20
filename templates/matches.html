@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Matches for {{ user_profile.name }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #e91e63; }
+        .user-info { background: #e8f5e8; padding: 15px; border-radius: 5px; margin: 20px 0; }
+        .match-card { border: 1px solid #ddd; margin: 15px 0; padding: 20px; border-radius: 8px; background: #fafafa; }
+        .match-card h3 { margin-top: 0; color: #333; }
+        .score { background: #4caf50; color: white; padding: 5px 10px; border-radius: 15px; font-weight: bold; }
+        .reasons { color: #666; margin: 10px 0; }
+        .explain-btn { background: #2196f3; color: white; padding: 8px 16px; border: none; border-radius: 5px; cursor: pointer; text-decoration: none; display: inline-block; margin-top: 10px; }
+        .explain-btn:hover { background: #1976d2; }
+        .back-btn { background: #666; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; text-decoration: none; display: inline-block; }
+        .back-btn:hover { background: #555; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-btn">← Back to Users</a>
+        
+        <h1>🔍 Matches for {{ user_profile.name }}</h1>
+        
+        <div class="user-info">
+            <h3>{{ user_profile.name }} ({{ user_profile.age }})</h3>
+            <p><strong>Identity:</strong> {{ user_profile.gender_identity.value }} | 
+            <strong>Orientation:</strong> {{ user_profile.sexual_orientation.value }} | 
+            <strong>Pronouns:</strong> {{ user_profile.pronouns }}</p>
+            <p><em>{{ user_profile.bio }}</em></p>
+        </div>
+        
+        {% if matches %}
+            <h2>Found {{ matches|length }} high-quality matches:</h2>
+            {% for match in matches %}
+            <div class="match-card">
+                <h3>Match #{{ loop.index }} <span class="score">{{ "%.0f"|format(match.score * 100) }}%</span></h3>
+                <div class="reasons">
+                    <strong>Why you match:</strong> {{ match.reasons|join(", ") }}
+                </div>
+                <a href="/explain/{{ user_profile.id }}/{{ match.user_id }}" class="explain-btn">See Detailed Analysis</a>
+            </div>
+            {% endfor %}
+        {% else %}
+            <h2>No high-quality matches found</h2>
+            <p>This user doesn't have any matches above our quality threshold. This could be due to:</p>
+            <ul>
+                <li>Limited user pool in this demo</li>
+                <li>Very specific preferences</li>
+                <li>High quality standards (only showing 60%+ compatibility)</li>
+            </ul>
+        {% endif %}
+        
+        <div style="margin-top: 30px; padding: 15px; background: #f0f0f0; border-radius: 5px;">
+            <h3>How the matching works:</h3>
+            <ul>
+                <li><strong>Vector Similarity:</strong> Analyzes bio, interests, and preferences using AI</li>
+                <li><strong>Compatibility Filters:</strong> Checks age, gender, orientation, and relationship type</li>
+                <li><strong>Quality Control:</strong> Only shows matches above 60% compatibility</li>
+                <li><strong>Queer-Specific:</strong> Designed for diverse gender identities and orientations</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
+    

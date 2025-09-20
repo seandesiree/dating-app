@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Queer Dating App Matching Demo</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #e91e63; text-align: center; }
+        .profile-card { border: 1px solid #ddd; margin: 15px 0; padding: 20px; border-radius: 8px; background: #fafafa; }
+        .profile-card h3 { margin-top: 0; color: #333; }
+        .profile-info { color: #666; margin: 5px 0; }
+        .bio { font-style: italic; margin: 10px 0; }
+        .match-btn { background: #e91e63; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; text-decoration: none; display: inline-block; }
+        .match-btn:hover { background: #c2185b; }
+        .stats { background: #e8f5e8; padding: 15px; border-radius: 5px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌈 Queer Dating App Matching Demo</h1>
+        
+        <div class="stats">
+            <h3>📊 Matching Pool Statistics</h3>
+            <p>Total users: {{ profiles|length }}</p>
+            <p>This demo shows how our vector-based matching system finds high-quality matches using semantic similarity and compatibility filters.</p>
+        </div>
+        
+        <h2>Select a user to see their matches:</h2>
+        
+        {% for profile in profiles %}
+        <div class="profile-card">
+            <h3>{{ profile.name }} ({{ profile.age }})</h3>
+            <div class="profile-info">
+                <strong>Identity:</strong> {{ profile.gender_identity.value }} | 
+                <strong>Orientation:</strong> {{ profile.sexual_orientation.value }} | 
+                <strong>Pronouns:</strong> {{ profile.pronouns }}
+            </div>
+            <div class="bio">{{ profile.bio }}</div>
+            <div class="profile-info">
+                <strong>Interests:</strong> {{ profile.interests|join(", ") }}
+            </div>
+            <a href="/matches/{{ profile.id }}" class="match-btn">Find Matches</a>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
+    
